@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สรุปแนวคิดควอร์ไทล์ เดไซล์ และเปอร์เซ็นไทล์</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 50px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Cards */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-top: 5px solid;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .card.quartile {
+            border-top-color: #e74c3c;
+        }
+
+        .card.decile {
+            border-top-color: #f39c12;
+        }
+
+        .card.percentile {
+            border-top-color: #27ae60;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .quartile .card-icon {
+            background: #e74c3c;
+        }
+
+        .decile .card-icon {
+            background: #f39c12;
+        }
+
+        .percentile .card-icon {
+            background: #27ae60;
+        }
+
+        .card h2 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin: 0;
+        }
+
+        .card h3 {
+            color: #34495e;
+            font-size: 1.3rem;
+            margin: 20px 0 10px 0;
+            padding-left: 15px;
+            border-left: 3px solid #3498db;
+        }
+
+        .card p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .card ul {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+
+        .card li {
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .example-box {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #3498db;
+        }
+
+        .example-box h4 {
+            color: #2980b9;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .formula {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            text-align: center;
+            margin: 15px 0;
+            border: 2px solid #bdc3c7;
+        }
+
+        /* Visual Elements */
+        .data-visualization {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .data-point {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .quartile-viz .data-point:nth-child(-n+3) { background: #e74c3c; }
+        .quartile-viz .data-point:nth-child(n+4):nth-child(-n+6) { background: #f39c12; }
+        .quartile-viz .data-point:nth-child(n+7):nth-child(-n+9) { background: #27ae60; }
+        .quartile-viz .data-point:nth-child(n+10) { background: #3498db; }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+            .card-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                📊 สถิติศาสตร์
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#quartile">ควอร์ไทล์</a></li>
+                <li><a href="#decile">เดไซล์</a></li>
+                <li><a href="#percentile">เปอร์เซ็นไทล์</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h1>
+                📈 สรุปแนวคิดควอร์ไทล์ เดไซล์ และเปอร์เซ็นไทล์
+            </h1>
+            <p>
+                เรียนรู้การแบ่งข้อมูลเชิงสถิติที่สำคัญ 3 แบบ เพื่อทำความเข้าใจการกระจายของข้อมูลได้ดียิ่งขึ้น
+            </p>
+        </div>
+
+        <div class="cards-container">
+            <div class="card quartile" id="quartile">
+                <div class="card-header">
+                    <div class="card-icon">Q</div>
+                    <h2>ควอร์ไทล์ (Quartile)</h2>
+                </div>
+                
+                <p><strong>ควอร์ไทล์</strong> คือการแบ่งข้อมูลออกเป็น <strong>4 ส่วนเท่า ๆ กัน</strong> โดยแต่ละส่วนจะมีข้อมูล 25% ของข้อมูลทั้งหมด</p>
+
+                <h3>ประเภทของควอร์ไทล์</h3>
+                <ul>
+                    <li><strong>Q1 (ควอร์ไทล์ที่ 1):</strong> ค่าที่แบ่งข้อมูล 25% แรก</li>
+                    <li><strong>Q2 (ควอร์ไทล์ที่ 2):</strong> มัธยฐาน แบ่งข้อมูลครึ่งหนึ่ง (50%)</li>
+                    <li><strong>Q3 (ควอร์ไทล์ที่ 3):</strong> ค่าที่แบ่งข้อมูล 75% แรก</li>
+                </ul>
+
+                <div class="data-visualization quartile-viz">
+                    <div class="data-point">1</div>
+                    <div class="data-point">2</div>
+                    <div class="data-point">3</div>
+                    <div class="data-point">4</div>
+                    <div class="data-point">5</div>
+                    <div class="data-point">6</div>
+                    <div class="data-point">7</div>
+                    <div class="data-point">8</div>
+                    <div class="data-point">9</div>
+                    <div class="data-point">10</div>
+                    <div class="data-point">11</div>
+                    <div class="data-point">12</div>
+                </div>
+
+                <div class="example-box">
+                    <h4>🔢 ตัวอย่างการคำนวณ</h4>
+                    <p><strong>ข้อมูล:</strong> 10, 15, 20, 25, 30, 35, 40, 45</p>
+                    <div class="formula">
+                        Q1 = 17.5, Q2 = 27.5, Q3 = 37.5
+                    </div>
+                    <p><strong>อธิบาย:</strong> Q1 หมายความว่า 25% ของข้อมูลมีค่าน้อยกว่าหรือเท่ากับ 17.5</p>
+                </div>
+            </div>
+
+            <div class="card decile" id="decile">
+                <div class="card-header">
+                    <div class="card-icon">D</div>
+                    <h2>เดไซล์ (Decile)</h2>
+                </div>
+                
+                <p><strong>เดไซล์</strong> คือการแบ่งข้อมูลออกเป็น <strong>10 ส่วนเท่า ๆ กัน</strong> โดยแต่ละส่วนจะมีข้อมุล 10% ของข้อมูลทั้งหมด</p>
+
+                <h3>ความหมายของเดไซล์</h3>
+                <ul>
+                    <li><strong>D1:</strong> แบ่งข้อมูล 10% แรก</li>
+                    <li><strong>D2:</strong> แบ่งข้อมูล 20% แรก</li>
+                    <li><strong>D5:</strong> เท่ากับมัธยฐาน (50%)</li>
+                    <li><strong>D9:</strong> แบ่งข้อมูล 90% แรก</li>
+                </ul>
+
+                <div class="example-box">
+                    <h4>🎯 ตัวอย่างการใช้งาน</h4>
+                    <p><strong>คะแนนสอบของนักเรียน 100 คน</strong></p>
+                    <p>หาก D7 = 75 หมายความว่า นักเรียน 70% ได้คะแนนน้อยกว่าหรือเท่ากับ 75 คะแนน</p>
+                    <div class="formula">
+                        ตำแหน่งของ Dn = n × (N+1) / 10
+                    </div>
+                    <p><strong>N</strong> = จำนวนข้อมูลทั้งหมด, <strong>n</strong> = เดไซล์ที่ต้องการ</p>
+                </div>
+
+                <h3>ประโยชน์ของเดไซล์</h3>
+                <p>ใช้ในการวิเคราะห์การกระจายของข้อมูล เช่น การจัดอันดับ การหาค่าเฉลี่ยของกลุ่ม หรือการเปรียบเทียบผลงาน</p>
+            </div>
+
+            <div class="card percentile" id="percentile">
+                <div class="card-header">
+                    <div class="card-icon">P</div>
+                    <h2>เปอร์เซ็นไทล์ (Percentile)</h2>
+                </div>
+                
+                <p><strong>เปอร์เซ็นไทล์</strong> คือการแบ่งข้อมูลออกเป็น <strong>100 ส่วนเท่า ๆ กัน</strong> โดยแต่ละส่วนจะมีข้อมูล 1% ของข้อมูลทั้งหมด</p>
+
+                <h3>การใช้งานเปอร์เซ็นไทล์</h3>
+                <ul>
+                    <li><strong>P25:</strong> เท่ากับ Q1 (ควอร์ไทล์ที่ 1)</li>
+                    <li><strong>P50:</strong> เท่ากับมัธยฐาน</li>
+                    <li><strong>P75:</strong> เท่ากับ Q3 (ควอร์ไทล์ที่ 3)</li>
+                    <li><strong>P90:</strong> แบ่งข้อมูล 90% แรก</li>
+                </ul>
+
+                <div class="example-box">
+                    <h4>💡 ตัวอย่างในชีวิตจริง</h4>
+                    <p><strong>การเจริญเติบโตของเด็ก</strong></p>
+                    <p>หากเด็กอายุ 5 ปี มีส่วนสูง 110 ซม. อยู่ที่ P80</p>
+                    <p><strong>หมายความว่า:</strong> เด็ก 80% มีส่วนสูงน้อยกว่าหรือเท่ากับ 110 ซม.</p>
+                    <div class="formula">
+                        ตำแหน่งของ Pn = n × (N+1) / 100
+                    </div>
+                </div>
+
+                <h3>ประโยชน์ของเปอร์เซ็นไทล์</h3>
+                <p>ใช้ในการวิเคราะห์ข้อมูลที่ละเอียดมาก เช่น:</p>
+                <ul>
+                    <li>การประเมินผลการเรียน</li>
+                    <li>การวิเคราะห์ข้อมูลทางการแพทย์</li>
+                    <li>การจัดอันดับในการแข่งขัน</li>
+                    <li>การวิเคราะห์ข้อมูลทางเศรษฐกิจ</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Initially hide cards for animation
+        document.querySelectorAll('.card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
